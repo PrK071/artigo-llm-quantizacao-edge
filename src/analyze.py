@@ -188,51 +188,67 @@ def main() -> None:
         w = 0.35
 
         # Fig 1: Dissociacao Fatos vs Ferramentas
-        plt.figure(figsize=(7.2, 4.4), dpi=300)
-        plt.bar(x - w / 2, [r["R_facts"]["R"] for r in vk_rows], w, label="Fatos sem Ferramenta (Bloco A)", color="#C0392B")
-        plt.bar(x + w / 2, [r["R_tools"]["R"] for r in vk_rows], w, label="Raciocinio + Ferramentas (Blocos B1/B2)", color="#1B365D")
+        plt.figure(figsize=(7.4, 4.5), dpi=300)
+        bars_f = plt.bar(x - w / 2, [r["R_facts"]["R"] for r in vk_rows], w, label="Fatos sem Ferramenta (Bloco A — TriviaQA)", color="#C0392B")
+        bars_t = plt.bar(x + w / 2, [r["R_tools"]["R"] for r in vk_rows], w, label="Raciocínio + Ferramentas (Blocos B1/B2)", color="#1B365D")
         plt.axhline(0.90, linestyle="--", color="#555555", linewidth=1.0, label="Limiar R = 0,90")
+        for b in list(bars_f) + list(bars_t):
+            h = b.get_height()
+            plt.text(b.get_x() + b.get_width() / 2, h + 0.02, f"{h:.2f}", ha="center", va="bottom", fontsize=8.5, fontweight="bold")
         plt.xticks(x, quants)
-        plt.ylim(0, 1.15)
-        plt.ylabel("Razao de Retencao R (vs. Q8_0)")
-        plt.title("Dissociacao: Memoria Parametrica vs. Raciocinio com Ferramentas")
-        plt.legend(frameon=False, fontsize=8.5)
+        plt.ylim(0, 1.18)
+        plt.ylabel("Razão de Retenção R (vs. Q8_0)")
+        plt.title("Dissociação: Memória Paramétrica vs. Raciocínio com Ferramentas")
+        plt.legend(frameon=False, fontsize=8.5, loc="upper right")
+        plt.grid(axis="y", alpha=0.25)
         plt.tight_layout()
         plt.savefig(args.results_dir / "fig1_dissociacao.png", dpi=300)
         plt.close()
 
         # Fig 2: Metacognicao e Patologias
-        plt.figure(figsize=(7.2, 4.4), dpi=300)
+        plt.figure(figsize=(7.4, 4.4), dpi=300)
         plt.plot(quants, [r["over_calling"] * 100 for r in vk_rows], marker="o", linewidth=2.2, label="Over-calling de ferramenta (%)", color="#D35400")
-        plt.plot(quants, [r["loop_rate"] * 100 for r in vk_rows], marker="s", linewidth=2.0, label="Loops de repeticao (%)", color="#7F8C8D")
+        plt.plot(quants, [r["loop_rate"] * 100 for r in vk_rows], marker="s", linewidth=2.0, label="Loops de repetição (%)", color="#7F8C8D")
         plt.plot(quants, [r["malformed_tag_rate"] * 100 for r in vk_rows], marker="^", linewidth=2.0, label="Quebra de sintaxe de tag (%)", color="#8E44AD")
-        plt.ylabel("Incidencia (%)")
-        plt.title("Patologias Metacognitivas e Estruturais sob Quantizacao")
+        plt.ylabel("Incidência (%)")
+        plt.ylim(-0.08, max(1.25, max(r["over_calling"] * 100 for r in vk_rows) + 0.25))
+        plt.title("Patologias Metacognitivas e Estruturais sob Quantização")
         plt.grid(axis="y", alpha=0.3)
         plt.legend(frameon=False, fontsize=8.5)
         plt.tight_layout()
         plt.savefig(args.results_dir / "fig2_metacognicao_patologias.png", dpi=300)
         plt.close()
 
-    # Fig 3: Fronteira de Pareto CPU vs RX 580 Vulkan
-    plt.figure(figsize=(7.2, 4.4), dpi=300)
+    # Fig 3: Fronteira de Pareto (com margem segura contra recorte de rotulos)
+    plt.figure(figsize=(7.4, 4.4), dpi=300)
     colors = {"rx580_vulkan": "#1B365D", "cpu_avx2": "#2E8B57"}
-    markers = {"Q8_0": "o", "Q4_K_M": "s", "IQ2_XS": "^"}
+    markers = {"Q8_0": "o", "Q4_K_M": "s", "IQ2_M": "^", "IQ2_XS": "^"}
+    xs_all = [s["tok_s"]["mean"] for s in summary_rows]
+    ys_all = [s["tools_em"] * 100 for s in summary_rows]
+    x_mid = 0.5 * (min(xs_all) + max(xs_all)) if xs_all else 0.0
     for s in summary_rows:
+        sx, sy = s["tok_s"]["mean"], s["tools_em"] * 100
         plt.scatter(
-            s["tok_s"]["mean"],
-            s["tools_em"] * 100,
-            s=110,
+            sx,
+            sy,
+            s=140,
             color=colors.get(s["backend"], "#333333"),
             marker=markers.get(s["quant"], "o"),
             label=f"{s['backend']} | {s['quant']}",
+            zorder=3,
         )
-        plt.annotate(f"{s['quant']}", (s["tok_s"]["mean"], s["tools_em"] * 100), xytext=(5, 4), textcoords="offset points", fontsize=8)
-    plt.xlabel("Vazao Media de Geracao (tokens/s)")
-    plt.ylabel("Acuracia com Ferramentas (%)")
-    plt.title("Fronteira de Pareto: CPU (i5-7400 AVX2) vs. GPU AMD RX 580 (Vulkan)")
+        dx, ha = (-8, "right") if sx > x_mid else (8, "left")
+        plt.annotate(f"{s['quant']} ({sx:.1f} tok/s)", (sx, sy), xytext=(dx, 7), textcoords="offset points", ha=ha, fontsize=8.5, fontweight="bold")
+    if xs_all:
+        span_x = max(1.0, max(xs_all) - min(xs_all))
+        span_y = max(4.0, max(ys_all) - min(ys_all))
+        plt.xlim(min(xs_all) - 0.15 * span_x, max(xs_all) + 0.22 * span_x)
+        plt.ylim(min(ys_all) - 0.18 * span_y, max(ys_all) + 0.22 * span_y)
+    plt.xlabel("Vazão Média Ponta a Ponta (tokens/s)")
+    plt.ylabel("Acurácia com Ferramentas (%)")
+    plt.title("Fronteira de Pareto: Desempenho vs. Vazão (AMD RX 580 Vulkan)")
     plt.grid(alpha=0.3)
-    plt.legend(fontsize=7.5, loc="lower right")
+    plt.legend(fontsize=8.0, loc="lower right", frameon=True)
     plt.tight_layout()
     plt.savefig(args.results_dir / "fig3_pareto_hardware.png", dpi=300)
     plt.close()

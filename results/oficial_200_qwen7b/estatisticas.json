@@ -1,0 +1,107 @@
+{
+  "summary": [
+    {
+      "model": "Qwen2.5-7B-Instruct",
+      "backend": "rx580_vulkan",
+      "quant": "Q8_0",
+      "facts_em": 0.48,
+      "R_facts": {
+        "R": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "p_mcnemar_facts": 1.0,
+      "tools_em": 0.61,
+      "R_tools": {
+        "R": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "p_mcnemar_tools": 1.0,
+      "metacog_em": 1.0,
+      "over_calling": 0.0,
+      "delta_over_calling": 0.0,
+      "p_mcnemar_overcall": 1.0,
+      "loop_rate": 0.0,
+      "malformed_tag_rate": 0.005,
+      "tok_s": {
+        "mean": 5.55,
+        "half_width": 0.242
+      }
+    },
+    {
+      "model": "Qwen2.5-7B-Instruct",
+      "backend": "rx580_vulkan",
+      "quant": "Q4_K_M",
+      "facts_em": 0.48,
+      "R_facts": {
+        "R": 1.0,
+        "ci_low": 0.8421,
+        "ci_high": 1.1818
+      },
+      "p_mcnemar_facts": 1.0,
+      "tools_em": 0.57,
+      "R_tools": {
+        "R": 0.9344,
+        "ci_low": 0.8082,
+        "ci_high": 1.0741
+      },
+      "p_mcnemar_tools": 0.48068,
+      "metacog_em": 1.0,
+      "over_calling": 0.0,
+      "delta_over_calling": 0.0,
+      "p_mcnemar_overcall": 1.0,
+      "loop_rate": 0.0,
+      "malformed_tag_rate": 0.01,
+      "tok_s": {
+        "mean": 10.435,
+        "half_width": 0.401
+      }
+    },
+    {
+      "model": "Qwen2.5-7B-Instruct",
+      "backend": "rx580_vulkan",
+      "quant": "IQ2_M",
+      "facts_em": 0.3,
+      "R_facts": {
+        "R": 0.625,
+        "ci_low": 0.4167,
+        "ci_high": 0.85
+      },
+      "p_mcnemar_facts": 0.01172,
+      "tools_em": 0.46,
+      "R_tools": {
+        "R": 0.7541,
+        "ci_low": 0.5893,
+        "ci_high": 0.9423
+      },
+      "p_mcnemar_tools": 0.0237,
+      "metacog_em": 1.0,
+      "over_calling": 0.0,
+      "delta_over_calling": 0.0,
+      "p_mcnemar_overcall": 1.0,
+      "loop_rate": 0.01,
+      "malformed_tag_rate": 0.0,
+      "tok_s": {
+        "mean": 7.694,
+        "half_width": 0.309
+      }
+    }
+  ],
+  "hypotheses": {
+    "Qwen2.5-7B-Instruct__H3_pareto_rx580": {
+      "R_tools_Q4_vs_Q8": 0.9344,
+      "speedup_Q4_vs_Q8": 1.88,
+      "sustained": false
+    },
+    "Qwen2.5-7B-Instruct__IQ2_M__H1_dissociacao": {
+      "R_tools_minus_R_facts": 0.1291,
+      "sustained": false
+    },
+    "Qwen2.5-7B-Instruct__IQ2_M__H2_metacognicao": {
+      "delta_over_calling": 0.0,
+      "p_mcnemar": 1.0,
+      "sustained": false
+    }
+  }
+}

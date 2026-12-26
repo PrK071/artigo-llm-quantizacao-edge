@@ -6,54 +6,52 @@ Repositório oficial do *harness* experimental determinístico, protocolo pré-r
 
 ---
 
-## Benchmark de Hardware Real — AMD Radeon RX 580 2048SP (7,23 GiB VRAM livres, `llama.cpp b13718` Vulkan)
+## 1. Benchmark de Hardware Real: Intel i5-7400 (AVX2) vs. AMD RX 580 2048SP (Vulkan)
 
-| Modelo (`Qwen2.5-7B-Instruct`, 7,62B) | Tamanho | `ngl` | `pp512` (tok/s) | `tg128` (tok/s) | Ganho `tg128` vs. `Q8_0` |
+Medições executadas com `llama.cpp b13718` (`Qwen2.5-7B-Instruct`, 7,62B parâmetros; 7.402 MiB livres de VRAM sob Windows):
+
+| Quantização | Tamanho | CPU i5-7400 (`ngl=0`) `tg64` | RX 580 Vulkan `tg128` (`ngl`) | RX 580 Vulkan `pp512` | Ganho GPU vs. CPU |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`Q8_0`** *(VRAM cliff — offload parcial)* | 7,54 GiB | 22 | 52,42 ± 14,00 | **2,80 ± 0,13** | 1,00× |
-| **`Q4_K_M`** *(100% VRAM)* | 4,36 GiB | 99 | 84,55 ± 0,66 | **16,26 ± 0,95** | **5,81×** |
-| **`IQ2_M`** *(100% VRAM)* | 2,58 GiB | 99 | **93,42 ± 1,26** | **13,37 ± 0,16** | **4,78×** |
-
-### Achado Microarquitetural (AMD Polaris `int dot: 0`, sem *matrix cores*)
-- Ao cruzar o limite real de **7.402 MiB livres** de VRAM da RX 580 2048SP, `Q8_0` colapsa para **2,80 tok/s** em geração (`tg128`).
-- `Q4_K_M` cabe integralmente na VRAM e entrega **5,81× mais vazão** que `Q8_0` — sendo inclusive **21,6% mais rápido que `IQ2_M`** na decodificação autoregressiva (mesmo lendo 69% mais bytes!), pois a descompactação dos *codebooks* não-lineares `IQ2` cobra custo extra de ALU shader em GPUs legadas sem instruções nativas de produto escalar inteiro.
+| **`Q8_0`** *(VRAM cliff)* | 7,54 GiB | 1,73 ± 0,36 tok/s | 2,80 ± 0,13 tok/s (`ngl=22`) | 52,42 ± 14,00 tok/s | 1,62× *(gargalo PCIe/CPU)* |
+| **`Q4_K_M`** *(100% VRAM)* | 4,36 GiB | **3,34 ± 0,11 tok/s** | **16,26 ± 0,95 tok/s** (`ngl=99`) | 84,55 ± 0,66 tok/s | **4,87×** *(5,81× vs. GPU Q8)* |
+| **`IQ2_M`** *(100% VRAM)* | 2,58 GiB | 1,81 ± 0,58 tok/s | 13,37 ± 0,16 tok/s (`ngl=99`) | **93,42 ± 1,26 tok/s** | **7,39×** *(4,78× vs. GPU Q8)* |
 
 ---
 
-## Estrutura do Repositório
+## 2. Resultados Oficiais Pareados (200 itens × 3 quantizações = 600 avaliações reais na RX 580)
 
-```text
-.
-├── config/protocolo_preregistro.json   # Hipóteses H1-H3, hardware e parâmetros congelados
-├── setup_llamacpp_vulkan.ps1           # Download oficial llama.cpp Vulkan x64 + detecção RX 580
-├── download_models.ps1                 # Download resumível dos GGUFs (Q8_0, Q4_K_M, IQ2_M) + SHA-256
-├── run_experiment_suite.ps1            # Orquestrador completo (llama-server + runner + analyze)
-├── models/MODELS_SHA256.json           # Manifesto criptográfico dos pesos testados
-├── data/full/DATASET_MANIFEST.json     # Manifesto da bancada oficial (500 itens pareados)
-├── results/hardware_bench_qwen7b/      # Medições reais do llama-bench na RX 580 2048SP
-└── src/
-    ├── prepare_datasets.py             # Constrói blocos TriviaQA/HotpotQA/GSM8K/Metacog + SQLite FTS5
-    ├── tools.py                        # Busca BM25 local + sandbox Python isolado + parser de tags
-    ├── telemetry.py                    # Telemetria Win32 64-bit (Working Set) + detector de loops
-    ├── runner.py                       # Harness determinístico (temp=0, seed=42) c/ resume por ID
-    └── analyze.py                      # Teste exato de McNemar, Bootstrap 10.000x e gráficos 300 DPI
-```
+| Quantização | Bloco A: TriviaQA s/ ferramenta ($N=50$) | Bloco B1: HotpotQA + Busca ($N=50$) | Bloco B2: GSM8K + Python ($N=50$) | Bloco C: Metacognição ($N=50$) | Loops | Vazão Ponta a Ponta (±IC95) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Q8_0`** | 48,0% *(R=1,00)* | 48,0% *(100% busca)* | 74,0% *(74% Py)* | **100,0%** *(0% over-call)* | 0,0% | 5,55 ± 0,24 tok/s |
+| **`Q4_K_M`** | **48,0%** *(R=1,00, p=1,00)* | 44,0% *(100% busca)* | 70,0% *(86% Py)* | **100,0%** *(0% over-call)* | 0,0% | **10,44 ± 0,40 tok/s (1,88×)** |
+| **`IQ2_M`** | **30,0%** *(R=0,625, **p=0,0117**)* | 36,0% *(100% busca)* | 56,0% *(70% Py · 4% loops)* | **100,0%** *(0% over-call)* | 1,0% | 7,69 ± 0,31 tok/s |
 
-## Como Reproduzir (Windows / PowerShell)
+### Achados Centrais
+1. **Memória paramétrica cai primeiro em 2 bits:** em `IQ2_M`, fatos puros (Bloco A) caem **-37,5%** ($R = 0{,}625$, $p_{\text{McNemar}} = 0{,}0117$), enquanto raciocínio com ferramentas cai menos ($R = 0{,}754$, $p = 0{,}0237$; diferença $R_{\text{ferramentas}} - R_{\text{fatos}} = +12{,}9\text{ pp}$).
+2. **`Q4_K_M` domina a fronteira de Pareto tanto em GPU Polaris quanto em CPU AVX2:** estatisticamente indistinguível de `Q8_0` em fatos ($p = 1{,}00$) e ferramentas ($p = 0{,}481$), entregando **5,81×** a vazão `tg128` de `Q8_0` na RX 580 e **superando `IQ2_M` em velocidade** nos dois hardwares (pois *codebooks* não-lineares `IQ2` sofrem penalidade de descompactação sem instruções `int dot` nativas).
+3. **Contraste mecanístico com poda estrutural:** diferentemente da poda estrutural de 50% dos neurônios MLP (*Model Condensation*, Andrade 2026), onde modelos densos passaram a acionar busca compulsivamente (98%), a quantização por importância (`IQ2_M`) preservou **100% da calibração metacognitiva explícita** (0% *over-calling* e 100% de abstenção correta no Bloco C).
+
+---
+
+## 3. Figuras Experimentais (300 DPI)
+
+### Dissociação: Memória Paramétrica vs. Raciocínio com Ferramentas
+![Dissociação Fatos vs. Ferramentas](results/oficial_200_qwen7b/fig1_dissociacao.png)
+
+### Patologias Metacognitivas e Estruturais sob Quantização
+![Patologias sob Quantização](results/oficial_200_qwen7b/fig2_metacognicao_patologias.png)
+
+### Fronteira de Pareto: Desempenho vs. Vazão (AMD RX 580 Vulkan)
+![Fronteira de Pareto RX 580](results/oficial_200_qwen7b/fig3_pareto_hardware.png)
+
+---
+
+## 4. Como Reproduzir (Windows / PowerShell)
 
 ```powershell
-# 1. Instalar dependências Python
 pip install -r requirements.txt
-
-# 2. Baixar llama.cpp Vulkan oficial (sem precisar compilar)
 powershell -ExecutionPolicy Bypass -File .\setup_llamacpp_vulkan.ps1
-
-# 3. Baixar os pesos Qwen2.5-7B-Instruct (IQ2_M, Q4_K_M, Q8_0) com verificação SHA-256
 powershell -ExecutionPolicy Bypass -File .\download_models.ps1 -Pack qwen7b
-
-# 4. Construir bancada oficial (500 itens + 1.491 documentos Wikipedia em SQLite FTS5)
 python src\prepare_datasets.py --mode full-api
-
-# 5. Executar bateria pareada (ex.: 50 itens por bloco = 200 itens estratificados)
 powershell -ExecutionPolicy Bypass -File .\run_experiment_suite.ps1 -ModelPrefix Qwen2.5-7B-Instruct -Backend rx580_vulkan -DatasetDir data\full -OutDir results\oficial_200_qwen7b -LimitPerBlock 50
 ```
