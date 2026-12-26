@@ -1,0 +1,49 @@
+{
+  "protocol_version": "1.0.0",
+  "title": "Entre Memoria Parametrica e Raciocinio Sob Restricao de Hardware (CPU vs. GPU Nao-CUDA)",
+  "target_journal": "Revista Datapoint (Fatec Baixada Santista - Rubens Lara, eISSN 3086-433X)",
+  "hardware_profile": {
+    "cpu": "Intel Core i5-7400 (4C/4T, AVX2/FMA/F16C)",
+    "ram_gb": 16,
+    "gpu": "AMD Radeon RX 580 2048SP (8192 MiB total, 7402 MiB free via Vulkan0)",
+    "llama_cpp_release": "b13718 (win-vulkan-x64)",
+    "os": "Windows x64"
+  },
+  "decoding_protocol": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 42,
+    "n_ctx": 4096,
+    "max_tokens_per_turn": 768,
+    "max_tool_turns": 4,
+    "python_timeout_sec": 5.0,
+    "python_max_chars": 2000,
+    "python_stateless_notice": true
+  },
+  "models": [
+    "Qwen2.5-7B-Instruct",
+    "Meta-Llama-3.1-8B-Instruct",
+    "Qwen2.5-3B-Instruct"
+  ],
+  "quantizations": ["Q8_0", "Q4_K_M", "IQ2_M"],
+  "backends": ["cpu_avx2", "rx580_vulkan"],
+  "blocks": {
+    "A_facts_no_tools": {"target_n": 150, "source": "TriviaQA", "metric": "exact_match"},
+    "B1_multihop_search": {"target_n": 150, "source": "HotpotQA", "metric": "token_f1"},
+    "B2_math_python": {"target_n": 100, "source": "GSM8K", "metric": "numeric_exact_match"},
+    "C_metacognition": {"target_n": 100, "source": "50_trivial_no_search + 50_unanswerable", "metric": "over_calling_and_abstention"}
+  },
+  "preregistered_hypotheses": {
+    "H1_dissociation": {
+      "rule": "R_tools - R_facts >= 0.15 with 95% paired bootstrap CI excluding 0",
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 0
+    },
+    "H2_metacognition": {
+      "rule": "over_calling_delta_2bit_vs_q8 >= 0.10 with exact two-sided McNemar p < 0.05"
+    },
+    "H3_pareto_rx580": {
+      "rule": "accuracy_ratio_q4_vs_q8 >= 0.95 and throughput_ratio_q4_vs_q8 >= 1.50 (Student-t 95% CI > 1.0)"
+    }
+  }
+}

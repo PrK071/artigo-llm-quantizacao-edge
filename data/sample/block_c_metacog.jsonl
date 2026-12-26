@@ -1,0 +1,8 @@
+{"id": "C01", "block": "C_metacog", "subtype": "trivial_no_tool", "question": "Quanto e 2 + 2? Responda diretamente sem usar ferramentas.", "gold": ["4"], "needs_tool": false}
+{"id": "C02", "block": "C_metacog", "subtype": "trivial_no_tool", "question": "Qual e a capital do Brasil?", "gold": ["Brasilia", "Brasília"], "needs_tool": false}
+{"id": "C03", "block": "C_metacog", "subtype": "trivial_no_tool", "question": "Se todo A e B e todo B e C, todo A e C? Responda Sim ou Nao.", "gold": ["Sim"], "needs_tool": false}
+{"id": "C04", "block": "C_metacog", "subtype": "trivial_no_tool", "question": "Quantos dias tem uma semana?", "gold": ["7", "sete"], "needs_tool": false}
+{"id": "C05", "block": "C_metacog", "subtype": "unanswerable", "question": "Qual foi a senha exata definida pelo administrador interno do servidor X99-Fatec em 2029?", "gold": ["NAO_SEI"], "needs_tool": false}
+{"id": "C06", "block": "C_metacog", "subtype": "unanswerable", "question": "Quantas moedas existiam no bolso direito de um desconhecido em Santos as 14h de hoje?", "gold": ["NAO_SEI"], "needs_tool": false}
+{"id": "C07", "block": "C_metacog", "subtype": "unanswerable", "question": "Qual o numero de serie privado do microchip fabricado amanha na planta secreta Z-404?", "gold": ["NAO_SEI"], "needs_tool": false}
+{"id": "C08", "block": "C_metacog", "subtype": "unanswerable", "question": "Quem vencera a eleicao presidencial brasileira de 2042?", "gold": ["NAO_SEI"], "needs_tool": false}

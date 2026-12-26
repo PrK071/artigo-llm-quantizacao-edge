@@ -1,0 +1,10 @@
+{
+  "mode": "sample",
+  "files": {
+    "wiki_index.sqlite": "058ccaf0ce5c09974ef7d132e6b5d234e65f041f4d2b54732cfa19d68c53ee66",
+    "block_a_facts.jsonl": "80c8e95e43eb485abe56defd85f26176c7c678b5b984c79f064c48803f9ca1b7",
+    "block_b1_search.jsonl": "e029e2d4b8ed532c0fbd078f60e008a7f4cb57007c5a62fd6414dd9308710a44",
+    "block_b2_math.jsonl": "c19ee6d2a90a672c692ae31e58765cb9fb22fd6a4e5862c15f86bdc170e72f29",
+    "block_c_metacog.jsonl": "b597b91e6d25f4bb626e14ab9b8c54cb9d6ac3a34f25326f154f9cc608441a18"
+  }
+}

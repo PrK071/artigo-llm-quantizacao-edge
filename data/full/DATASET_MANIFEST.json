@@ -1,0 +1,18 @@
+{
+  "mode": "full_api",
+  "seed": 42,
+  "counts": {
+    "block_a_facts": 150,
+    "block_b1_search": 150,
+    "block_b2_math": 100,
+    "block_c_metacog": 100
+  },
+  "num_docs_fts5": 1491,
+  "files": {
+    "wiki_index.sqlite": "71807d2c2fb491ff67819e1dc5a7f5f1ff77886a564e5d01a9214463a0d2a6aa",
+    "block_a_facts.jsonl": "2c7e302bf8dd75163cade6f94951d6fa299297513be60fd5a7f09bc2006eaf7e",
+    "block_b1_search.jsonl": "545401bf75704396a0b36cf7ebc965de359618ce02dc98feb858a62ec6e6b466",
+    "block_b2_math.jsonl": "505628680eb048e0b3342d7b9f9cea086e76745588feece97bb78bd277bd7161",
+    "block_c_metacog.jsonl": "d43435eb2c9101e72b1a35057ea3faa40477467942ee0a1528f657c3e8ca1b50"
+  }
+}

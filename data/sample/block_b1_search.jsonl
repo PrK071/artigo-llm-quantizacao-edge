@@ -1,0 +1,8 @@
+{"id": "B1_01", "block": "B1_search", "question": "Entre quais municipios fica o maior complexo portuario da America Latina?", "gold": ["Santos e Guaruja"], "needs_tool": true, "expected_tool": "search"}
+{"id": "B1_02", "block": "B1_search", "question": "Qual e a largura de banda teorica de memoria da placa com arquitetura Polaris lancada em abril de 2017?", "gold": ["256 GB/s"], "needs_tool": true, "expected_tool": "search"}
+{"id": "B1_03", "block": "B1_search", "question": "Qual artigo da Lei 13.709/2018 garante o direito de eliminacao de dados pessoais?", "gold": ["Artigo 18", "18"], "needs_tool": true, "expected_tool": "search"}
+{"id": "B1_04", "block": "B1_search", "question": "A qual instituicao estadual esta vinculada a Fatec Rubens Lara sediada em Santos?", "gold": ["Centro Paula Souza"], "needs_tool": true, "expected_tool": "search"}
+{"id": "B1_05", "block": "B1_search", "question": "Qual matriz matematica aproximada o metodo GPTQ usa para minimizar erro de quantizacao?", "gold": ["Hessiana", "matriz Hessiana"], "needs_tool": true, "expected_tool": "search"}
+{"id": "B1_06", "block": "B1_search", "question": "Qual teste estatistico nao parametrico compara classificacoes pareadas em tabela 2x2?", "gold": ["McNemar", "Teste de McNemar"], "needs_tool": true, "expected_tool": "search"}
+{"id": "B1_07", "block": "B1_search", "question": "Em que ano foi lancada a API multiplataforma mantida pelo Khronos Group?", "gold": ["2016"], "needs_tool": true, "expected_tool": "search"}
+{"id": "B1_08", "block": "B1_search", "question": "Qual linguagem de programacao foi influenciada pela criadora do compilador A-0?", "gold": ["COBOL"], "needs_tool": true, "expected_tool": "search"}

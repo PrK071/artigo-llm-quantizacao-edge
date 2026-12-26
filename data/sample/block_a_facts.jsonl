@@ -1,0 +1,8 @@
+{"id": "A01", "block": "A_facts", "question": "Em que ano foi publicado o artigo 'Attention Is All You Need'?", "gold": ["2017"], "needs_tool": false}
+{"id": "A02", "block": "A_facts", "question": "Qual o nome do cientista que propos a Maquina de Turing em 1936?", "gold": ["Alan Turing", "Alan Mathison Turing"], "needs_tool": false}
+{"id": "A03", "block": "A_facts", "question": "Qual consorcio mantem a API grafica Vulkan?", "gold": ["Khronos Group", "Khronos"], "needs_tool": false}
+{"id": "A04", "block": "A_facts", "question": "Qual lei brasileira instituiu a LGPD em 2018?", "gold": ["13.709", "Lei 13.709/2018", "13709"], "needs_tool": false}
+{"id": "A05", "block": "A_facts", "question": "Quem desenvolveu o primeiro compilador A-0 em 1952?", "gold": ["Grace Hopper", "Grace Murray Hopper"], "needs_tool": false}
+{"id": "A06", "block": "A_facts", "question": "Qual arquitetura de GPU equipa a AMD Radeon RX 580?", "gold": ["Polaris", "GCN4"], "needs_tool": false}
+{"id": "A07", "block": "A_facts", "question": "Qual conjunto de valores de pesos caracteriza o BitNet b1.58?", "gold": ["{-1, 0, +1}", "-1, 0, 1"], "needs_tool": false}
+{"id": "A08", "block": "A_facts", "question": "Qual o maior complexo portuario da America Latina?", "gold": ["Porto de Santos"], "needs_tool": false}

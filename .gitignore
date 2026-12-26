@@ -1,0 +1,20 @@
+# Pesos GGUF pesados (baixaveis via download_models.ps1 com SHA-256)
+models/*.gguf
+!models/MODELS_SHA256.json
+
+# Binarios pre-compilados llama.cpp (baixaveis via setup_llamacpp_vulkan.ps1)
+bin/
+
+# Logs verbosos do servidor, indices binarios pesados e smoke-tests
+*.err.log
+*.out.log
+*.sqlite
+results/smoke_mock/
+results/piloto_real_qwen7b/
+
+# Python / SO
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

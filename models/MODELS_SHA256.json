@@ -1,0 +1,17 @@
+﻿{
+    "Qwen2.5-7B-Instruct-Q8_0.gguf":  {
+                                          "sha256":  "9c6a6e61664446321d9c0dd7ee28a0d03914277609e21bc0e1fce4abe780ce1b",
+                                          "repo":  "bartowski/Qwen2.5-7B-Instruct-GGUF",
+                                          "bytes":  8098525888
+                                      },
+    "Qwen2.5-7B-Instruct-Q4_K_M.gguf":  {
+                                            "sha256":  "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+                                            "repo":  "bartowski/Qwen2.5-7B-Instruct-GGUF",
+                                            "bytes":  4683074240
+                                        },
+    "Qwen2.5-7B-Instruct-IQ2_M.gguf":  {
+                                           "sha256":  "1ecc8a1b8000b67a3bd73e0a1d3e0d9e63ddc31e3adfc54c52c1bb213a380900",
+                                           "repo":  "bartowski/Qwen2.5-7B-Instruct-GGUF",
+                                           "bytes":  2780342976
+                                       }
+}
