@@ -1,17 +1,47 @@
-﻿{
-    "Qwen2.5-7B-Instruct-Q8_0.gguf":  {
-                                          "sha256":  "9c6a6e61664446321d9c0dd7ee28a0d03914277609e21bc0e1fce4abe780ce1b",
-                                          "repo":  "bartowski/Qwen2.5-7B-Instruct-GGUF",
-                                          "bytes":  8098525888
-                                      },
-    "Qwen2.5-7B-Instruct-Q4_K_M.gguf":  {
-                                            "sha256":  "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
-                                            "repo":  "bartowski/Qwen2.5-7B-Instruct-GGUF",
-                                            "bytes":  4683074240
-                                        },
-    "Qwen2.5-7B-Instruct-IQ2_M.gguf":  {
-                                           "sha256":  "1ecc8a1b8000b67a3bd73e0a1d3e0d9e63ddc31e3adfc54c52c1bb213a380900",
-                                           "repo":  "bartowski/Qwen2.5-7B-Instruct-GGUF",
-                                           "bytes":  2780342976
-                                       }
+{
+  "Qwen2.5-3B-Instruct-Q8_0.gguf": {
+    "repo": "bartowski/Qwen2.5-3B-Instruct-GGUF",
+    "bytes": 3285476512,
+    "sha256": "12491ec9f03aab7f0b96cdb7742695e6583d17ee129de48332d04b9cf6acd960"
+  },
+  "Qwen2.5-3B-Instruct-Q4_K_M.gguf": {
+    "repo": "bartowski/Qwen2.5-3B-Instruct-GGUF",
+    "bytes": 1929903264,
+    "sha256": "9c9f56a391a3abbd5b89d0245bf6106081bcc3173119d4229235dd9d23253f94"
+  },
+  "Qwen2.5-3B-Instruct-IQ2_M.gguf": {
+    "repo": "bartowski/Qwen2.5-3B-Instruct-GGUF",
+    "bytes": 1140516000,
+    "sha256": "42235b631ab776d46045210266c368963b67d122ceff686160441a876c15d4a9"
+  },
+  "Qwen2.5-7B-Instruct-Q8_0.gguf": {
+    "repo": "bartowski/Qwen2.5-7B-Instruct-GGUF",
+    "bytes": 8098525888,
+    "sha256": "9c6a6e61664446321d9c0dd7ee28a0d03914277609e21bc0e1fce4abe780ce1b"
+  },
+  "Qwen2.5-7B-Instruct-Q4_K_M.gguf": {
+    "repo": "bartowski/Qwen2.5-7B-Instruct-GGUF",
+    "bytes": 4683074240,
+    "sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423"
+  },
+  "Qwen2.5-7B-Instruct-IQ2_M.gguf": {
+    "repo": "bartowski/Qwen2.5-7B-Instruct-GGUF",
+    "bytes": 2780342976,
+    "sha256": "1ecc8a1b8000b67a3bd73e0a1d3e0d9e63ddc31e3adfc54c52c1bb213a380900"
+  },
+  "Meta-Llama-3.1-8B-Instruct-Q8_0.gguf": {
+    "repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+    "bytes": 8540775840,
+    "sha256": "9da71c45c90a821809821244d4971e5e5dfad7eb091f0b8ff0546392393b6283"
+  },
+  "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf": {
+    "repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+    "bytes": 4920739232,
+    "sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c"
+  },
+  "Meta-Llama-3.1-8B-Instruct-IQ2_M.gguf": {
+    "repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+    "bytes": 2948285856,
+    "sha256": "849856e1e7eff8ea7425a2a4cee50f3d547165194f50ea3112c9fc07cb08daad"
+  }
 }

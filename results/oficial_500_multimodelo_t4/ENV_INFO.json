@@ -1,0 +1,5 @@
+{
+  "gpu_name": "Tesla T4",
+  "backend_tag": "colab_t4_cuda",
+  "llama_cpp_tag": "b13718"
+}
