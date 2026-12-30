@@ -58,16 +58,16 @@ def generate_artigo1(blind: bool) -> Path:
 
     doc = create_abnt_document(blind=blind, doc_title="Artigo 1 - Quantizacao Extrema, Ferramentas e Metacognicao")
     if not blind:
-        doc.core_properties.author = "Luiz Gabriel de Andrade Souza; Pedro Henrique Teixeira Alves"
+        doc.core_properties.author = "Luiz Gabriel de Andrade Souza; Pedro Henrique Teixeira Alves; Vagner dos Santos Macedo"
     add_title_block(
         doc,
         title_pt=title_pt,
         title_en=title_en,
         blind=blind,
         authors_block=(
-            "Luiz Gabriel de Andrade Souza¹; Pedro Henrique Teixeira Alves²\n"
-            "¹ Graduando em Ciência de Dados — Faculdade de Tecnologia da Baixada Santista – Rubens Lara (Fatec-RL), Santos/SP. ORCID: [0000-0000-0000-0000]\n"
-            "² Graduando em Ciência de Dados — Faculdade de Tecnologia da Baixada Santista – Rubens Lara (Fatec-RL), Santos/SP. ORCID: [0000-0000-0000-0000]"
+            "Luiz Gabriel de Andrade Souza – FATEC Rubens Lara (Santos, SP) – luiz.souza16@aluno.cps.sp.gov.br\n"
+            "Pedro Henrique Teixeira Alves – FATEC Rubens Lara (Santos, SP) – pedro.alves11@aluno.cps.sp.gov.br\n"
+            "Vagner dos Santos Macedo (Orientador) – FATEC Rubens Lara (Santos, SP) – vagner.macedo@cps.sp.gov.br"
         ),
     )
 

@@ -86,3 +86,12 @@ powershell -ExecutionPolicy Bypass -File .\run_experiment_suite.ps1 -ModelPrefix
 ```powershell
 python src\analyze_multimodelo.py
 ```
+
+---
+
+## 6. Autoria
+
+- **Luiz Gabriel de Andrade Souza** ([@PrK071](https://github.com/PrK071)) — FATEC Rubens Lara (Santos, SP) · `luiz.souza16@aluno.cps.sp.gov.br`
+- **Pedro Henrique Teixeira Alves** ([@kyl8](https://github.com/kyl8)) — FATEC Rubens Lara (Santos, SP) · `pedro.alves11@aluno.cps.sp.gov.br`
+- **Vagner dos Santos Macedo** *(Orientador)* — FATEC Rubens Lara (Santos, SP) · `vagner.macedo@cps.sp.gov.br`
+
